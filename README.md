@@ -19,8 +19,6 @@
 
 ### 💻 Sobre o projeto
 
-Desafio desenvolvido na trilha React da da [Rocketseat](https://www.rocketseat.com.br/)
-
 Desenvolvimento de uma aplicação para gerenciar um carrinho de compras de uma cafeteria fictícia, que contém as seguintes funcionalidades:
 
 - Listagem de produtos (cafés) disponíveis para compra
