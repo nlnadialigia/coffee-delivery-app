@@ -1,0 +1,44 @@
+{
+  "HomePage": {
+    "title": "Encontre o café perfeito para qualquer hora do dia",
+    "subtitle": "Com o Coffee Delivery você recebe seu café onde estiver, a qualquer hora",
+    "delivery": "Compra simples e segura",
+    "package": "Embalagem mantém o café intacto",
+    "timer": "Entrega rápida e rastreada",
+    "coffee": "O café chega fresquinho até você",
+    "listTitle": "Nossos Cafés"
+  },
+  "CheckoutPage": {
+    "title": "Complete seu pedido",
+    "addressTitle": "Endereço de Entrega",
+    "addressSubtitle": "Informe o endereço onde deseja receber seu pedido",
+    "paymentTitle": "Pagamento",
+    "paymentSubtitle": "O pagamento é feito na entrega. Escolha a forma que deseja pagar",
+    "selectedCoffees": "Cafés selecionados",
+    "address_cep": "CEP",
+    "address_street": "Rua",
+    "address_number": "Número",
+    "address_complement": "Complemento",
+    "address_complement_optional": "Opcional",
+    "address_neighborhood": "Bairro",
+    "address_city": "Cidade",
+    "address_uf": "UF",
+    "payment_credit": "Cartão de Crédito",
+    "payment_debit": "Cartão de Débito",
+    "payment_cash": "Dinheiro",
+    "summary_total_items": "Total de itens",
+    "summary_delivery": "Entrega",
+    "summary_total": "Total",
+    "confirm_button": "Confirmar Pedido"
+  },
+  "SuccessPage": {
+    "title": "Uhu! Pedido confirmado",
+    "subtitle": "Agora é só aguardar que logo o café chegará até você",
+    "deliveryText": "Entrega em",
+    "timerTitle": "Previsão de entrega",
+    "paymentTitle": "Pagamento na entrega",
+    "payment_credit": "Cartão de Crédito",
+    "payment_debit": "Cartão de Débito",
+    "payment_cash": "Dinheiro"
+  }
+}
