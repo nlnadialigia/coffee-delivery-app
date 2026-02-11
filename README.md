@@ -1,94 +1,89 @@
-![Logo](https://ik.imagekit.io/l7cwocexhc/readme/Cover_Dv64pVzt0.png?updatedAt=1731449610472)
+# Coffee Delivery ☕
 
-<h2  align="center">
+[Clique aqui para a versão em Português (PT-BR)](./README.pt-br.md)
 
-![Github last commit](https://img.shields.io/github/last-commit/nlnadialigia/coffee-delivery-app?color=4B2995&style=plastic)
-![GitHub repo size](https://img.shields.io/github/repo-size/nlnadialigia/coffee-delivery-app?color=4B2995&style=plastic)
-![GitHub top language](https://img.shields.io/github/languages/top/nlnadialigia/coffee-delivery-app?style=plastic&color=4B2995)
-[![License](https://img.shields.io/github/license/nlnadialigia/coffee-delivery-app?color=4B2995&logoColor=4B2995&style=plastic)](./LICENSE)
+Welcome to the **Coffee Delivery** project! This is a full-stack Next.js application migrated from a legacy Vite project. It offers a premium coffee delivery experience with internationalization (i18n), a dynamic catalog, and a comprehensive administrative dashboard.
 
-</h2>
-<p align="center">
-  <a href="#💻-sobre-projeto">Projeto</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-  <a href="#🚀-como-executar-o-projeto">Executar o projeto</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-  <a href="#🛠-tecnologias">Tecnologias</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-  <a href="#-author">Author</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-</p>
+## 🚀 Technologies
 
-<br>
+This project was built with modern web development technologies:
 
-### 💻 Sobre o projeto
+- **Next.js 15 (App Router)** - React framework for production.
+- **TypeScript** - For type safety and better developer experience.
+- **Prisma 7** - Modern ORM for database interaction with built-in adapter support.
+- **PostgreSQL** - Relational database for persistent storage.
+- **Tailwind CSS & shadcn/ui** - For styling and premium UI components.
+- **next-intl** - Robust internationalization support (EN/PT-BR).
+- **TanStack Query** - Efficient data fetching and state management.
+- **Lucide React** - Beautiful and consistent icons.
 
-Desafio desenvolvido na trilha React da da [Rocketseat](https://www.rocketseat.com.br/)
+## ✨ Features
 
-Desenvolvimento de uma aplicação para gerenciar um carrinho de compras de uma cafeteria fictícia, que contém as seguintes funcionalidades:
+- **Dynamic Catalog**: Coffee products are fetched directly from the PostgreSQL database.
+- **i18n Support**: Full localization for English and Portuguese.
+- **Shopping Cart**: Real-time cart management with localized pricing.
+- **Advanced Checkout**: Multi-step checkout with form validation (Zod + React Hook Form).
+- **Fake Payment Support**: Simulated Stripe and PIX flows correctly documented. See [Fake Payment Guide](./docs/fake-payment.md).
+- **Admin Dashboard (CMS)**:
+  - **Analytics**: Overview of revenue, orders, and products.
+  - **Catalog Management**: Full CRUD operations for coffee products and categories.
+  - **Order Tracking**: Monitor and update customer order statuses.
+- **Responsive Design**: Premium experience across all device sizes.
 
-- Listagem de produtos (cafés) disponíveis para compra
-- Adicionar uma quantidade específicas de itens no carrinho
-- Aumentar ou remover a quantidade de itens no carrinho
-- Formulário para o usuário preencher o seu endereço
-- Exibir o total de itens no carrinho no Header
-- Exibir o valor total da soma de itens no carrinho multiplicados pelo valor
+## 🛠️ Getting Started
 
-#### Conceitos utilizados:
+### Prerequisites
 
-- Estados
-- ContextAPI
-- LocalStorage
-- Imutabilidade do estado
-- Listas e chaves no ReactJS
-- Propriedades
-- Componentização
+- Node.js (v18 or highter)
+- Docker (for local database)
+- pnpm (recommended)
 
-<br>
+### Installation
 
-## 🚀 Como executar o projeto
+1. Clone the repository:
+   ```bash
+   git clone [repository-url]
+   cd coffee-delivery-app
+   ```
 
-```bash
+2. Install dependencies:
+   ```bash
+   pnpm install
+   ```
 
-# Clone este repositório
-$ git clone git@github.com:nlnadialigia/todo-list-app.git
+3. Set up the environment variables:
+   Create a `.env` file in the root based on the configuration:
+   ```env
+   DATABASE_URL="postgresql://johndoe:randompassword@localhost:6004/coffee_delivery?schema=public"
+   ```
 
-# Acesse a pasta do projeto no terminal/cmd
-$ cd todo-list-app
+4. Start the local database:
+   ```bash
+   docker compose up -d
+   ```
 
-# Instale as dependências
-$ pnpm install
+5. Run Prisma migrations:
+   ```bash
+   npx prisma migrate dev
+   ```
 
-# Execute a aplicação em modo de desenvolvimento
-$ pnpm run dev
+6. Start the development server:
+   ```bash
+   pnpm dev
+   ```
 
-```
+Open [http://localhost:3000](http://localhost:3000) to see the application.
 
-<br>
+## 📂 Project Structure
 
-## 🛠 Tecnologias
+- `src/app/[locale]`: Next.js pages with locale prefix routing.
+- `src/components`: UI components including shadcn/ui and custom parts.
+- `src/contexts`: Context providers (Cart, etc.).
+- `src/hooks`: Custom React hooks for business logic.
+- `src/lib`: Utility functions and library configurations (Prisma, etc.).
+- `messages/`: JSON translation files for i18n.
+- `prisma/`: Database schema and seed scripts.
 
-#### 🎲 Bibliotecas
+## 📝 License
 
-- [React](https://react.dev/)
-- [Vite](https://vite.dev/)
-- [Styled Components](https://styled-components.com/)
-- [React Router Dom](https://reactrouter.com/en/main)
-- [React Hook Form](https://react-hook-form.com/)
-- [Zod](https://zod.dev/)
-- [Phosphor Icons](https://phosphoricons.com/)
-
-#### 🎲 Documentação
-
-- [Figma](https://www.figma.com/design/nltchcjlz7jzJ6iaxuqED1/Coffee-Delivery-%E2%80%A2-Desafio-React-(Copy)?node-id=2-12&t=HNAjv46CgaCtxKQU-1)
-- [Plugins VsCode](.vscode/extensions.json)
-
-<br>
-
-## 👩‍💼 Autora
-
-<img src="https://ik.imagekit.io/l7cwocexhc/me/cart%C3%A3o%20de%20visita%20novo__7HcjnhY7.png?updatedAt=1730921811752" width="300px;" alt="Picture"/>
-
-<br>
-
-[![Linkedin](https://img.shields.io/badge/-Linkedin-732a7b?style=plastic&logo=Linkedin&logoColor=white&link=https://www.linkedin.com/in/nlnadialigia/)](https://www.linkedin.com/in/nlnadialigia)&nbsp;&nbsp;
-[![Instagram](https://img.shields.io/badge/Instagram-732a7b?style=plastic&logo=instagram&logoColor=white)](https://www.instagram.com/nl.nadia.ligia)&nbsp;&nbsp;
-[![Email](https://img.shields.io/badge/-Email-732a7b?style=plastic&logo=Gmail&logoColor=white&link=mailto:nlnadialigia@gmail.com)](mailto:nlnadialigia@gmail.com)&nbsp;&nbsp;
-
----
+This project is licensed under the MIT License.

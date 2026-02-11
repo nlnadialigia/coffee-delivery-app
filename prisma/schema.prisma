@@ -1,0 +1,66 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Category {
+  id      String   @id @default(cuid())
+  name_en String
+  name_pt String
+  coffees Coffee[]
+}
+
+model Coffee {
+  id             String      @id @default(cuid())
+  name_en        String
+  name_pt        String
+  description_en String
+  description_pt String
+  price          Decimal     @db.Decimal(10, 2)
+  image_url      String
+  categories     Category[]
+  orderItems     OrderItem[]
+}
+
+model Order {
+  id             String   @id @default(cuid())
+  created_at     DateTime @default(now())
+  status         String   @default("pending") // pending, paid, delivered
+  payment_method String // credit_card, debit_card, cash, pix
+  delivery_type  String   @default("delivery") // delivery, pickup
+  total          Decimal  @db.Decimal(10, 2)
+
+  // Address fields (optional for pickup)
+  zip_code     String?
+  street       String?
+  number       String?
+  complement   String?
+  neighborhood String?
+  city         String?
+  state        String?
+
+  items OrderItem[]
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  quantity  Int
+  price     Decimal @db.Decimal(10, 2)
+  order_id  String
+  coffee_id String
+
+  order  Order  @relation(fields: [order_id], references: [id], onDelete: Cascade)
+  coffee Coffee @relation(fields: [coffee_id], references: [id], onDelete: Restrict)
+}
+
+model Settings {
+  id           String   @id @default(cuid())
+  delivery_fee Decimal  @db.Decimal(10, 2)
+  updated_at   DateTime @updatedAt
+}
