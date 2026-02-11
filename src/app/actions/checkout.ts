@@ -38,3 +38,16 @@ export async function createOrder(data: CheckoutFormData, items: any[], totalPri
     return {success: false, error: 'Failed to create order'};
   }
 }
+
+export async function confirmPixPayment(orderId: string) {
+  try {
+    await prisma.order.update({
+      where: {id: orderId},
+      data: {status: 'paid'},
+    });
+    return {success: true};
+  } catch (error) {
+    console.error('Failed to confirm PIX payment:', error);
+    return {success: false};
+  }
+}

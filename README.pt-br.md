@@ -23,7 +23,7 @@ Este projeto foi construído com as tecnologias mais modernas de desenvolvimento
 - **Suporte a i18n**: Localização completa para Inglês e Português.
 - **Carrinho de Compras**: Gerenciamento de carrinho em tempo real com preços localizados.
 - **Checkout Avançado**: Fluxo de checkout com validação de formulário (Zod + React Hook Form).
-- **Suporte a Pagamento Fake**: Simulação de Stripe e PIX documentada. Veja o [Guia de Pagamento](./docs/pagamento-fake.md).
+- **Suporte a Pagamento Fake**: Simulação de Stripe e PIX documentada. Veja o [Guia de Pagamento](./docs/fake-payment.pt-br.md).
 - **Dashboard Administrativo (CMS)**:
   - **Métricas**: Visão geral de faturamento, pedidos e produtos.
   - **Gestão de Catálogo**: Operações completas de CRUD para produtos e categorias.
@@ -62,10 +62,9 @@ Este projeto foi construído com as tecnologias mais modernas de desenvolvimento
    docker compose up -d
    ```
 
-5. Execute as migrações do Prisma e popule o banco:
+5. Execute as migrações do Prisma:
    ```bash
    npx prisma migrate dev
-   npx prisma db seed
    ```
 
 6. Inicie o servidor de desenvolvimento:

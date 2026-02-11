@@ -18,7 +18,7 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-stone-800 bg-stone-900/95 backdrop-blur supports-[backdrop-filter]:bg-stone-900/80">
+    <header className="min-h-24 pt-4 sticky top-0 z-50 w-full border-b border-stone-800 bg-stone-900/95 backdrop-blur supports-[backdrop-filter]:bg-stone-900/80">
       <div className="max-w-7xl mx-auto px-4 flex h-16 items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
@@ -31,7 +31,7 @@ export function Header() {
           {/* Location */}
           <div className="hidden sm:flex items-center gap-2 px-3 py-2 rounded-md bg-purple-900/30 text-purple-300 text-sm font-medium border border-purple-800">
             <MapPin className="h-4 w-4" />
-            <span>Porto Alegre, RS</span>
+            <span>Peruíbe, SP</span>
           </div>
 
           {/* Cart */}

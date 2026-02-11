@@ -6,7 +6,8 @@
     "package": "Packaging keeps the coffee intact",
     "timer": "Fast and tracked delivery",
     "coffee": "The coffee arrives fresh to you",
-    "listTitle": "Our Coffees"
+    "listTitle": "Our Coffees",
+    "addToCart": "Add to Cart"
   },
   "CheckoutPage": {
     "title": "Complete your order",
@@ -24,12 +25,16 @@
     "address_city": "City",
     "address_uf": "UF",
     "payment_credit": "Credit Card",
+    "payment_credit_card": "Credit Card",
     "payment_debit": "Debit Card",
+    "payment_debit_card": "Debit Card",
     "payment_cash": "Cash",
+    "payment_pix": "PIX",
     "summary_total_items": "Items total",
     "summary_delivery": "Delivery",
     "summary_total": "Total",
-    "confirm_button": "Confirm Order"
+    "confirm_button": "Confirm Order",
+    "processing": "Processing..."
   },
   "SuccessPage": {
     "title": "Uhu! Order confirmed",
@@ -38,7 +43,45 @@
     "timerTitle": "Estimated delivery",
     "paymentTitle": "Payment on delivery",
     "payment_credit": "Credit Card",
+    "payment_credit_card": "Credit Card",
     "payment_debit": "Debit Card",
-    "payment_cash": "Cash"
+    "payment_debit_card": "Debit Card",
+    "payment_cash": "Cash",
+    "payment_pix": "PIX",
+    "pickupTitle": "Store Pickup",
+    "pickupMessage": "Your order will be ready soon",
+    "order": "Order",
+    "quantity": "Qty",
+    "deliveryFee": "Delivery Fee",
+    "total": "Total"
+  },
+  "Admin": {
+    "dashboard": "Dashboard",
+    "products": "Products",
+    "categories": "Categories",
+    "orders": "Orders",
+    "settings": "Settings",
+    "backToSite": "Back to Site",
+    "logout": "Logout",
+    "totalRevenue": "Total Revenue",
+    "totalOrders": "Total Orders",
+    "totalProducts": "Total Products",
+    "ordersManagement": "Orders Management",
+    "ordersSubtitle": "Track and update the status of customer purchases",
+    "productsManagement": "Products Management",
+    "productsSubtitle": "Manage your coffee catalog",
+    "deliveryFee": "Delivery Fee (R$)",
+    "save": "Save",
+    "order": "Order",
+    "orderItems": "Order Items",
+    "quantity": "Quantity",
+    "deliveryAddress": "Delivery Address",
+    "pickup": "Pickup",
+    "pickupMessage": "Customer will pick up at store",
+    "orderSummary": "Order Summary",
+    "status": "Status",
+    "payment": "Payment",
+    "delivery": "Delivery",
+    "total": "Total"
   }
 }

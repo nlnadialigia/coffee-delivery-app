@@ -16,7 +16,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-coffee-background flex items-center justify-center p-4">
-      <Card className="w-full max-w-md bg-coffee-card border-coffee-input/20">
+      <Card className="w-full max-w-md bg-coffee-card border-coffee-input/10">
         <CardHeader className="text-center">
           <div className="mx-auto bg-coffee-purple-light/20 w-16 h-16 rounded-full flex items-center justify-center mb-4">
             <Coffee className="text-coffee-purple w-8 h-8" />

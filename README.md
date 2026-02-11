@@ -23,7 +23,7 @@ This project was built with modern web development technologies:
 - **i18n Support**: Full localization for English and Portuguese.
 - **Shopping Cart**: Real-time cart management with localized pricing.
 - **Advanced Checkout**: Multi-step checkout with form validation (Zod + React Hook Form).
-- **Fake Payment Support**: Simulated Stripe and PIX flows correctly documented. See [Fake Payment Guide](./docs/pagamento-fake.md).
+- **Fake Payment Support**: Simulated Stripe and PIX flows correctly documented. See [Fake Payment Guide](./docs/fake-payment.md).
 - **Admin Dashboard (CMS)**:
   - **Analytics**: Overview of revenue, orders, and products.
   - **Catalog Management**: Full CRUD operations for coffee products and categories.
@@ -62,10 +62,9 @@ This project was built with modern web development technologies:
    docker compose up -d
    ```
 
-5. Run Prisma migrations and seed the database:
+5. Run Prisma migrations:
    ```bash
    npx prisma migrate dev
-   npx prisma db seed
    ```
 
 6. Start the development server:

@@ -53,7 +53,7 @@ export default async function AdminDashboardPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {stats.map((stat) => (
-          <Card key={stat.title} className="bg-coffee-card border-coffee-input/20">
+          <Card key={stat.title} className="bg-stone-800 border-stone-700/50">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium text-coffee-label uppercase tracking-wider">
                 {stat.title}
@@ -74,11 +74,11 @@ export default async function AdminDashboardPage() {
 
       {/* Recent Activity / Charts Placeholder */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <Card className="lg:col-span-2 bg-coffee-card border-coffee-input/20">
+        <Card className="lg:col-span-2 bg-stone-800 border-stone-700/50">
           <CardHeader>
             <CardTitle className="text-coffee-title font-baloo">Sales Performance</CardTitle>
           </CardHeader>
-          <CardContent className="h-[300px] flex items-center justify-center border-t border-coffee-input/10">
+          <CardContent className="h-[300px] flex items-center justify-center border-t border-stone-700/50">
             <p className="text-coffee-label italic text-sm text-center">
               Sales chart visualization would go here.<br />
               (Integrating libraries like Recharts for premium feel)
@@ -86,11 +86,11 @@ export default async function AdminDashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="bg-coffee-card border-coffee-input/20">
+        <Card className="bg-stone-800 border-stone-700/50">
           <CardHeader>
             <CardTitle className="text-coffee-title font-baloo">Best Sellers</CardTitle>
           </CardHeader>
-          <CardContent className="flex flex-col gap-4 border-t border-coffee-input/10 pt-6">
+          <CardContent className="flex flex-col gap-4 border-t border-stone-700/50 pt-6">
             <p className="text-coffee-label italic text-sm text-center py-10">
               List of top-performing products will be displayed here.
             </p>

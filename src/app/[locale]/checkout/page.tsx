@@ -17,7 +17,7 @@ export default function CheckoutPage() {
   const t = useTranslations('CheckoutPage');
   const locale = useLocale();
   const {cart, totalPrice, updateQuantity, removeFromCart} = useCart();
-  const {form, handleSubmitOrder} = useCheckoutForm();
+  const {form, isSubmitting, handleSubmitOrder} = useCheckoutForm();
   const [deliveryFee, setDeliveryFee] = useState(0);
 
   const deliveryType = form.watch('deliveryType');
@@ -351,8 +351,12 @@ export default function CheckoutPage() {
                       </div>
                     </div>
 
-                    <Button type="submit" className="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-6 text-base">
-                      CONFIRMAR PEDIDO
+                    <Button 
+                      type="submit" 
+                      disabled={isSubmitting}
+                      className="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-6 text-base disabled:opacity-50"
+                    >
+                      {isSubmitting ? t('processing') : t('confirm_button')}
                     </Button>
                   </>
                 )}

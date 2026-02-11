@@ -44,7 +44,7 @@ export async function createStripeCheckoutSession(items: any[], addressData: any
       cancel_url: `${baseUrl}/${locale}/checkout`,
       metadata: {
         address: JSON.stringify(addressData),
-        items: JSON.stringify(items.map(i => ({id: i.id, quantity: i.quantity}))),
+        items: JSON.stringify(items.map(i => ({id: i.id, quantity: i.quantity, price: i.price}))),
       },
       ui_mode: 'hosted',
       locale: locale === 'pt' ? 'pt-BR' : 'en',

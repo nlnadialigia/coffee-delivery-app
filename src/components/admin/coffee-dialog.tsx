@@ -46,6 +46,7 @@ export function CoffeeDialog({coffee, categories, trigger}: CoffeeDialogProps) {
     if (result.success) {
       setOpen(false);
       router.refresh();
+      toast.success(coffee ? 'Produto atualizado com sucesso!' : 'Produto criado com sucesso!');
     } else {
       toast.error(result.error || 'Erro ao salvar produto');
     }

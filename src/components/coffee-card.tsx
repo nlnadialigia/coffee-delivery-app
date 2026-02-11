@@ -5,6 +5,7 @@ import {Button} from '@/components/ui/button';
 import {Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle} from '@/components/ui/card';
 import {useCart} from '@/contexts/cart-context';
 import {Minus, Plus, ShoppingCart} from 'lucide-react';
+import {useTranslations} from 'next-intl';
 import Image from 'next/image';
 import {useState} from 'react';
 
@@ -18,6 +19,7 @@ export interface CoffeeCardProps {
 }
 
 export function CoffeeCard({id, name, description, price, image, tags}: CoffeeCardProps) {
+  const t = useTranslations('HomePage');
   const [quantity, setQuantity] = useState(1);
   const {addToCart} = useCart();
 
@@ -48,8 +50,8 @@ export function CoffeeCard({id, name, description, price, image, tags}: CoffeeCa
           />
         </div>
 
-        {/* Centered Badges */}
-        <div className="flex gap-2 justify-center flex-wrap">
+        {/* Centered Badges - Fixed height */}
+        <div className="flex gap-2 justify-center flex-wrap min-h-[24px]">
           {tags.map((tag) => (
             <Badge
               key={tag}
@@ -64,7 +66,7 @@ export function CoffeeCard({id, name, description, price, image, tags}: CoffeeCa
 
       <CardContent className="text-center space-y-2">
         <CardTitle className="text-xl text-white">{name}</CardTitle>
-        <CardDescription className="text-sm text-stone-400">{description}</CardDescription>
+        <CardDescription className="text-sm text-stone-400 min-h-[40px] line-clamp-2">{description}</CardDescription>
       </CardContent>
 
       <CardFooter className="flex flex-col gap-4">
@@ -104,7 +106,7 @@ export function CoffeeCard({id, name, description, price, image, tags}: CoffeeCa
             className="flex-1 bg-purple-600 hover:bg-purple-700 shadow-lg hover:shadow-purple-900/50"
           >
             <ShoppingCart className="h-4 w-4 mr-2" />
-            Adicionar
+            {t('addToCart')}
           </Button>
         </div>
       </CardFooter>

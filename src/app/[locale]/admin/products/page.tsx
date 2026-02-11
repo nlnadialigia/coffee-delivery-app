@@ -1,11 +1,11 @@
-import {deleteCoffee} from '@/app/actions/admin-coffees';
+import {DeleteCoffeeButton} from '@/components/admin/delete-coffee-button';
 import {CoffeeDialog} from '@/components/admin/coffee-dialog';
 import {Badge} from '@/components/ui/badge';
 import {Button} from '@/components/ui/button';
 import {Card, CardContent} from '@/components/ui/card';
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from '@/components/ui/table';
 import {prisma} from '@/lib/prisma';
-import {Edit, Trash2} from 'lucide-react';
+import {Edit} from 'lucide-react';
 import Image from 'next/image';
 
 export default async function AdminProductsPage() {
@@ -21,10 +21,11 @@ export default async function AdminProductsPage() {
     prisma.category.findMany(),
   ]);
 
-  async function handleDelete(id: string) {
-    'use server';
-    await deleteCoffee(id);
-  }
+  // Convert Decimal to number for client components
+  const serializedCoffees = coffees.map(coffee => ({
+    ...coffee,
+    price: Number(coffee.price),
+  }));
 
   return (
     <div className="flex flex-col gap-6">
@@ -36,20 +37,20 @@ export default async function AdminProductsPage() {
         <CoffeeDialog categories={categories} />
       </div>
 
-      <Card className="bg-stone-800 border-stone-700">
+      <Card className="bg-stone-800 border-stone-700/50">
         <CardContent className="p-0">
           <Table>
             <TableHeader>
-              <TableRow className="border-stone-700 hover:bg-transparent">
+              <TableRow className="border-stone-700/50 hover:bg-transparent">
                 <TableHead className="text-stone-300 font-semibold w-[80px]">Image</TableHead>
                 <TableHead className="text-stone-300 font-semibold">Name</TableHead>
                 <TableHead className="text-stone-300 font-semibold">Categories</TableHead>
                 <TableHead className="text-stone-300 font-semibold text-right">Price</TableHead>
-                <TableHead className="text-stone-300 font-semibold text-right w-[120px]">Actions</TableHead>
+                <TableHead className="text-stone-300 font-semibold text-right w-[100px]">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {coffees.map((coffee) => (
+              {serializedCoffees.map((coffee) => (
                 <TableRow key={coffee.id} className="border-stone-700/50 hover:bg-stone-700/30 transition-colors">
                   <TableCell>
                     <div className="w-12 h-12 relative rounded-full overflow-hidden bg-stone-700 border border-stone-600">
@@ -84,7 +85,7 @@ export default async function AdminProductsPage() {
                     R$ {Number(coffee.price).toLocaleString('pt-BR', {minimumFractionDigits: 2})}
                   </TableCell>
                   <TableCell className="text-right">
-                    <div className="flex justify-end gap-2">
+                    <div className="flex justify-end gap-2 flex-shrink-0">
                       <CoffeeDialog
                         coffee={coffee}
                         categories={categories}
@@ -92,26 +93,13 @@ export default async function AdminProductsPage() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-8 w-8 text-stone-400 hover:text-purple-400 hover:bg-purple-900/20"
+                            className="h-8 w-8 text-stone-400 hover:text-purple-400 hover:bg-purple-900/20 flex-shrink-0"
                           >
                             <Edit size={16} />
                           </Button>
                         }
                       />
-
-                      <form action={async () => {
-                        'use server';
-                        await deleteCoffee(coffee.id);
-                      }}>
-                        <Button
-                          type="submit"
-                          variant="ghost"
-                          size="icon"
-                          className="h-8 w-8 text-stone-400 hover:text-red-400 hover:bg-red-900/20"
-                        >
-                          <Trash2 size={16} />
-                        </Button>
-                      </form>
+                      <DeleteCoffeeButton coffeeId={coffee.id} />
                     </div>
                   </TableCell>
                 </TableRow>

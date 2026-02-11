@@ -18,15 +18,19 @@ Para simular pagamentos com cartão, utilizamos o padrão do **Stripe Test Mode*
 
 ## 2. PIX (Mock Simulation) 📱
 
-A simulação de PIX é feita através de um Mock que gera um QR Code e uma chave fixos para testes.
+A simulação de PIX é feita através de um QR Code real e escaneável que redireciona para uma página explicativa.
 
 ### Dados para Teste:
 - **Chave PIX**: `coffee-delivery-fake-key-123`
-- **QR Code**: Exibido na tela de finalização (simulado).
+- **QR Code**: Exibido na tela de pagamento PIX (`/checkout/pix`).
 
 ### Fluxo de Teste:
-1. Selecione "PIX" (caso disponível no CMS/Checkout).
-2. O sistema processará o pedido como pendente até que seja marcado como "Pago" no **Painel Administrativo**.
+1. Selecione "PIX" no checkout.
+2. Você será redirecionado para a página `/checkout/pix` com:
+   - **QR Code escaneável**: Aponte a câmera do celular para ser redirecionado a uma página explicativa (`/pix-info`) informando que é um projeto de estudo.
+   - **Chave PIX copiável**: Clique no botão de copiar para simular o pagamento via chave.
+3. Clique em "Confirmar Pagamento (Simulado)" para finalizar.
+4. O sistema processará o pedido como pendente até que seja marcado como "Pago" no **Painel Administrativo**.
 
 ## 3. Gestão no Dashboard (Admin) 🛠️
 

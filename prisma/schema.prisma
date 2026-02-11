@@ -55,8 +55,8 @@ model OrderItem {
   order_id  String
   coffee_id String
 
-  order  Order  @relation(fields: [order_id], references: [id])
-  coffee Coffee @relation(fields: [coffee_id], references: [id])
+  order  Order  @relation(fields: [order_id], references: [id], onDelete: Cascade)
+  coffee Coffee @relation(fields: [coffee_id], references: [id], onDelete: Restrict)
 }
 
 model Settings {
