@@ -28,6 +28,9 @@ const baloo2 = Baloo_2({
 export const metadata: Metadata = {
   title: "Coffee Delivery",
   description: "Encontre o café perfeito para qualquer hora do dia",
+  icons: {
+    icon: '/favicon.ico',
+  },
 };
 
 export default async function RootLayout({

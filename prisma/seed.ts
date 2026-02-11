@@ -1,15 +1,26 @@
 import {PrismaPg} from '@prisma/adapter-pg';
 import {PrismaClient} from '@prisma/client';
-import 'dotenv/config';
 import {Pool} from 'pg';
 
-const connectionString = `${process.env.DATABASE_URL}`;
+const connectionString = process.env.DATABASE_URL || 'postgresql://johndoe:randompassword@localhost:6004/coffee_delivery?schema=public';
 const pool = new Pool({connectionString});
 const adapter = new PrismaPg(pool);
 const prisma = new PrismaClient({adapter});
 
 async function main() {
   console.log('Seed started...');
+
+  // 0. Create Settings
+  await prisma.settings.upsert({
+    where: {id: 'default'},
+    update: {delivery_fee: 3.50},
+    create: {id: 'default', delivery_fee: 3.50},
+  }).catch(async () => {
+    const existing = await prisma.settings.findFirst();
+    if (!existing) {
+      await prisma.settings.create({data: {delivery_fee: 3.50}});
+    }
+  });
 
   // 1. Create Categories
   const categoriesData = [

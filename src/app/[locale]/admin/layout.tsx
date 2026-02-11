@@ -2,7 +2,7 @@
 
 import {Link, usePathname} from '@/i18n/routing';
 import {cn} from '@/lib/utils';
-import {ChevronLeft, Coffee, LayoutDashboard, LogOut, ShoppingBag} from 'lucide-react';
+import {ChevronLeft, Coffee, LayoutDashboard, LogOut, Settings, ShoppingBag} from 'lucide-react';
 import {signOut} from 'next-auth/react';
 import React from 'react';
 
@@ -17,6 +17,7 @@ export default function AdminLayout({children}: {children: React.ReactNode;}) {
     {label: 'Dashboard', href: '/admin', icon: LayoutDashboard},
     {label: 'Products', href: '/admin/products', icon: Coffee},
     {label: 'Orders', href: '/admin/orders', icon: ShoppingBag},
+    {label: 'Settings', href: '/admin/settings', icon: Settings},
   ];
 
   return (

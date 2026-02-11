@@ -2,7 +2,7 @@
 
 import {Badge} from '@/components/ui/badge';
 import {Button} from '@/components/ui/button';
-import {Card, CardContent, CardFooter, CardHeader} from '@/components/ui/card';
+import {Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle} from '@/components/ui/card';
 import {useCart} from '@/contexts/cart-context';
 import {Minus, Plus, ShoppingCart} from 'lucide-react';
 import Image from 'next/image';
@@ -32,25 +32,29 @@ export function CoffeeCard({id, name, description, price, image, tags}: CoffeeCa
       quantity,
       image,
     });
-    setQuantity(1); // Reset quantity after adding
+    setQuantity(1);
   };
 
   return (
-    <Card className="w-[256px] bg-coffee-card border-none rounded-tl-lg rounded-tr-[36px] rounded-bl-[36px] rounded-br-lg flex flex-col items-center text-center p-5 pt-0 group transition-all hover:scale-105">
-      <CardHeader className="p-0 -mt-5">
-        <Image
-          src={image}
-          alt={name}
-          width={120}
-          height={120}
-          className="mb-3 object-contain"
-        />
-        <div className="flex gap-1 justify-center flex-wrap">
+    <Card className="w-full max-w-sm hover:shadow-2xl transition-all duration-300 bg-stone-800 border-stone-700 shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_20px_60px_rgb(0,0,0,0.3)] hover:-translate-y-1">
+      <CardHeader className="flex flex-col items-center space-y-4 pb-4">
+        {/* Circular Image with embossed effect */}
+        <div className="relative w-32 h-32 rounded-full overflow-hidden bg-gradient-to-br from-stone-700 to-stone-800 border-4 border-stone-700 shadow-[inset_0_2px_8px_rgba(0,0,0,0.3),0_4px_12px_rgba(0,0,0,0.4)]">
+          <Image
+            src={image}
+            alt={name}
+            fill
+            className="object-cover"
+          />
+        </div>
+
+        {/* Centered Badges */}
+        <div className="flex gap-2 justify-center flex-wrap">
           {tags.map((tag) => (
             <Badge
               key={tag}
               variant="secondary"
-              className="bg-coffee-yellow-light text-coffee-yellow-dark hover:bg-coffee-yellow-light uppercase font-bold text-[10px] px-2 py-1 rounded-full"
+              className="text-xs bg-stone-700 text-stone-200 border-stone-600"
             >
               {tag}
             </Badge>
@@ -58,48 +62,49 @@ export function CoffeeCard({id, name, description, price, image, tags}: CoffeeCa
         </div>
       </CardHeader>
 
-      <CardContent className="p-0 mt-4 flex flex-col gap-2">
-        <h3 className="font-baloo text-xl font-bold text-coffee-title leading-tight">
-          {name}
-        </h3>
-        <p className="text-sm text-coffee-label px-1">
-          {description}
-        </p>
+      <CardContent className="text-center space-y-2">
+        <CardTitle className="text-xl text-white">{name}</CardTitle>
+        <CardDescription className="text-sm text-stone-400">{description}</CardDescription>
       </CardContent>
 
-      <CardFooter className="p-0 mt-8 w-full flex items-center justify-between">
-        <div className="flex items-baseline gap-1 text-coffee-text">
-          <span className="text-sm font-normal">R$</span>
-          <span className="text-2xl font-extrabold font-baloo">
-            {price.toLocaleString('pt-BR', {minimumFractionDigits: 2})}
+      <CardFooter className="flex flex-col gap-4">
+        <div className="text-center w-full">
+          <span className="text-3xl font-bold text-purple-400">
+            R$ {price.toLocaleString('pt-BR', {minimumFractionDigits: 2})}
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1 bg-coffee-purple-light/20 p-2 rounded-md">
-            <button
+        <div className="flex items-center justify-between w-full gap-3">
+          {/* Quantity Controls */}
+          <div className="flex items-center gap-2 border border-stone-600 rounded-md p-1 bg-stone-700/50">
+            <Button
+              variant="ghost"
+              size="icon-sm"
               onClick={handleDecrement}
-              className="text-coffee-purple hover:text-coffee-purple-dark transition-colors"
+              className="h-8 w-8 hover:bg-stone-600"
             >
-              <Minus size={14} />
-            </button>
-            <span className="text-coffee-text w-5 font-bold text-sm">
+              <Minus className="h-4 w-4" />
+            </Button>
+            <span className="w-8 text-center font-semibold text-white">
               {quantity}
             </span>
-            <button
+            <Button
+              variant="ghost"
+              size="icon-sm"
               onClick={handleIncrement}
-              className="text-coffee-purple hover:text-coffee-purple-dark transition-colors"
+              className="h-8 w-8 hover:bg-stone-600"
             >
-              <Plus size={14} />
-            </button>
+              <Plus className="h-4 w-4" />
+            </Button>
           </div>
 
+          {/* Add to Cart Button */}
           <Button
             onClick={handleAddToCart}
-            size="icon"
-            className="bg-coffee-purple-dark hover:bg-coffee-purple text-white transition-all"
+            className="flex-1 bg-purple-600 hover:bg-purple-700 shadow-lg hover:shadow-purple-900/50"
           >
-            <ShoppingCart size={22} fill="currentColor" />
+            <ShoppingCart className="h-4 w-4 mr-2" />
+            Adicionar
           </Button>
         </div>
       </CardFooter>

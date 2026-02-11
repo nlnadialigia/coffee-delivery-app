@@ -6,17 +6,21 @@ import {Prisma} from '@prisma/client';
 
 export async function createOrder(data: CheckoutFormData, items: any[], totalPrice: number) {
   try {
+    const settings = await prisma.settings.findFirst();
+    const deliveryFee = data.deliveryType === 'delivery' ? Number(settings?.delivery_fee || 0) : 0;
+
     const order = await prisma.order.create({
       data: {
         payment_method: data.paymentMethod,
-        total: new Prisma.Decimal(totalPrice + 3.5), // Including delivery fee
-        zip_code: data.cep,
-        street: data.street,
-        number: data.number,
-        complement: data.complement,
-        neighborhood: data.neighborhood,
-        city: data.city,
-        state: data.uf,
+        delivery_type: data.deliveryType,
+        total: new Prisma.Decimal(totalPrice + deliveryFee),
+        zip_code: data.deliveryType === 'delivery' ? data.cep : null,
+        street: data.deliveryType === 'delivery' ? data.street : null,
+        number: data.deliveryType === 'delivery' ? data.number : null,
+        complement: data.deliveryType === 'delivery' ? data.complement : null,
+        neighborhood: data.deliveryType === 'delivery' ? data.neighborhood : null,
+        city: data.deliveryType === 'delivery' ? data.city : null,
+        state: data.deliveryType === 'delivery' ? data.uf : null,
         status: 'pending',
         items: {
           create: items.map((item) => ({

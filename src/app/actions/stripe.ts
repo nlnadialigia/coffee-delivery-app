@@ -1,5 +1,6 @@
 'use server';
 
+import {prisma} from '@/lib/prisma';
 import {stripe} from '@/lib/stripe';
 import {getLocale} from 'next-intl/server';
 
@@ -8,23 +9,36 @@ export async function createStripeCheckoutSession(items: any[], addressData: any
     const locale = await getLocale();
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 
-    // 1. Create Order in Pending status (storing address and items)
-    // We already have a createOrder action, but for Stripe we might want to link it.
-    // However, to keep it simple and premium, we'll create the session with metadata.
+    const settings = await prisma.settings.findFirst();
+    const deliveryFee = addressData.deliveryType === 'delivery' ? Number(settings?.delivery_fee || 0) : 0;
 
-    const session = await stripe.checkout.sessions.create({
-      payment_method_types: ['card'],
-      line_items: items.map((item) => ({
+    const lineItems = items.map((item) => ({
+      price_data: {
+        currency: 'brl',
+        product_data: {
+          name: item.name,
+        },
+        unit_amount: Math.round(item.price * 100),
+      },
+      quantity: item.quantity,
+    }));
+
+    if (deliveryFee > 0) {
+      lineItems.push({
         price_data: {
           currency: 'brl',
           product_data: {
-            name: item.name,
-            images: [item.image ? `${baseUrl}${item.image}` : ''],
+            name: 'Taxa de Entrega',
           },
-          unit_amount: Math.round(item.price * 100), // Stripe expects cents
+          unit_amount: Math.round(deliveryFee * 100),
         },
-        quantity: item.quantity,
-      })),
+        quantity: 1,
+      });
+    }
+
+    const session = await stripe.checkout.sessions.create({
+      payment_method_types: ['card'],
+      line_items: lineItems,
       mode: 'payment',
       success_url: `${baseUrl}/${locale}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${baseUrl}/${locale}/checkout`,
@@ -32,6 +46,8 @@ export async function createStripeCheckoutSession(items: any[], addressData: any
         address: JSON.stringify(addressData),
         items: JSON.stringify(items.map(i => ({id: i.id, quantity: i.quantity}))),
       },
+      ui_mode: 'hosted',
+      locale: locale === 'pt' ? 'pt-BR' : 'en',
     });
 
     return {success: true, url: session.url};

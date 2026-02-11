@@ -33,16 +33,17 @@ model Order {
   created_at     DateTime @default(now())
   status         String   @default("pending") // pending, paid, delivered
   payment_method String // credit_card, debit_card, cash, pix
+  delivery_type  String   @default("delivery") // delivery, pickup
   total          Decimal  @db.Decimal(10, 2)
 
-  // Address fields
-  zip_code     String
-  street       String
-  number       String
+  // Address fields (optional for pickup)
+  zip_code     String?
+  street       String?
+  number       String?
   complement   String?
-  neighborhood String
-  city         String
-  state        String
+  neighborhood String?
+  city         String?
+  state        String?
 
   items OrderItem[]
 }
@@ -56,4 +57,10 @@ model OrderItem {
 
   order  Order  @relation(fields: [order_id], references: [id])
   coffee Coffee @relation(fields: [coffee_id], references: [id])
+}
+
+model Settings {
+  id           String   @id @default(cuid())
+  delivery_fee Decimal  @db.Decimal(10, 2)
+  updated_at   DateTime @updatedAt
 }

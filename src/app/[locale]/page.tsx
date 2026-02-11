@@ -2,7 +2,6 @@ import {CoffeeCard} from '@/components/coffee-card';
 import {prisma} from '@/lib/prisma';
 import {Coffee as CoffeeIcon, Package, ShoppingCart, Timer} from 'lucide-react';
 import {getLocale, getTranslations} from 'next-intl/server';
-import Image from 'next/image';
 
 export default async function HomePage() {
   const t = await getTranslations('HomePage');
@@ -14,81 +13,67 @@ export default async function HomePage() {
     },
   });
 
-  // Transform DB data to match CoffeeCard expected props if necessary, 
-  // or update CoffeeCard to handle DB structure.
-  // I'll update CoffeeCard to be more flexible.
-
   const infoItems = [
     {
-      icon: <ShoppingCart size={16} fill="currentColor" />,
+      icon: ShoppingCart,
       text: t('delivery'),
-      iconBg: 'bg-coffee-yellow-dark',
+      iconBg: 'bg-amber-500',
     },
     {
-      icon: <Package size={16} fill="currentColor" />,
+      icon: Package,
       text: t('package'),
-      iconBg: 'bg-coffee-text',
+      iconBg: 'bg-stone-600',
     },
     {
-      icon: <Timer size={16} fill="currentColor" />,
+      icon: Timer,
       text: t('timer'),
-      iconBg: 'bg-coffee-yellow',
+      iconBg: 'bg-amber-400',
     },
     {
-      icon: <CoffeeIcon size={16} fill="currentColor" />,
+      icon: CoffeeIcon,
       text: t('coffee'),
-      iconBg: 'bg-coffee-purple',
+      iconBg: 'bg-purple-600',
     },
   ];
 
   return (
-    <main className="flex flex-col">
+    <main className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className="relative py-20 overflow-hidden">
-        <div className="absolute inset-0 bg-coffee-background/50 blur-3xl -z-10" />
-        <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="flex flex-col gap-10">
-            <div className="flex flex-col gap-4">
-              <h1 className="font-baloo text-5xl font-extrabold leading-[130%] text-coffee-title">
-                {t('title')}
-              </h1>
-              <p className="text-xl leading-[130%] text-coffee-subtitle font-normal">
-                {t('subtitle')}
-              </p>
-            </div>
+      <section className="relative py-16 bg-gradient-to-b from-purple-900/20 to-stone-900">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto text-center space-y-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white">
+              {t('title')}
+            </h1>
+            <p className="text-lg md:text-xl text-stone-300 max-w-2xl mx-auto">
+              {t('subtitle')}
+            </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-y-5 gap-x-10">
-              {infoItems.map((item, index) => (
-                <div key={index} className="flex items-center gap-3 text-coffee-text">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white ${item.iconBg}`}>
-                    {item.icon}
+            {/* Info Grid */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-8">
+              {infoItems.map((item, index) => {
+                const Icon = item.icon;
+                return (
+                  <div key={index} className="flex flex-col items-center gap-2 text-stone-200">
+                    <div className={`w-12 h-12 rounded-full flex items-center justify-center text-white ${item.iconBg}`}>
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="text-sm font-medium text-center">{item.text}</span>
                   </div>
-                  <span className="leading-[130%]">{item.text}</span>
-                </div>
-              ))}
+                );
+              })}
             </div>
-          </div>
-
-          <div className="flex justify-center lg:justify-end">
-            <Image
-              src="/Hero.png"
-              alt="Coffee Delivery Hero"
-              width={476}
-              height={360}
-              priority
-              className="object-contain"
-            />
           </div>
         </div>
       </section>
 
       {/* Coffee List Section */}
-      <section className="max-w-7xl mx-auto px-4 py-8 flex flex-col gap-12">
-        <h2 className="font-baloo text-[32px] font-extrabold text-coffee-subtitle">
+      <section className="container mx-auto px-4 py-12">
+        <h2 className="text-3xl font-bold text-white mb-8">
           {t('listTitle')}
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {coffees.map((coffee) => (
             <CoffeeCard
               key={coffee.id}
